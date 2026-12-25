@@ -1,0 +1,27 @@
+# Build products
+/dist/
+/src/marketplace/
+node_modules/
+*.zip
+*.tmp
+
+# Local service files, including private profile data
+profile-*/
+.zcode/
+.dsh/
+.env
+.env.*
+*.log
+*.jsonl
+credentials*
+state.json
+service.json
+control.json
+checkin-preferences.json
+provider_config.json
+cordis*.yml
+WorkBuddy.html
+.cache/
+coverage/
+.DS_Store
+Thumbs.db

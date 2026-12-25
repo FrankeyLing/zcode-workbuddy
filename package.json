@@ -1,0 +1,18 @@
+{
+  "name": "zcode-workbuddy",
+  "version": "1.0.5",
+  "private": true,
+  "description": "在 ZCode 中使用 WorkBuddy 模型，查看积分、管理账号和签到。",
+  "license": "MIT",
+  "author": "FrankeyLing",
+  "repository": "github:FrankeyLing/zcode-workbuddy",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "check": "npm test && npm run build"
+  }
+}

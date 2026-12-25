@@ -1,0 +1,24 @@
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm run check
+      - name: Check Windows archive
+        shell: pwsh
+        run: |
+          Expand-Archive -LiteralPath dist/ZCode-WorkBuddy.zip -DestinationPath dist/check
+          foreach ($file in @('LICENSE','Install.cmd','install.mjs','WorkBuddy.cmd','src/marketplace/wb-plugin/.zcode-plugin/plugin.json')) {
+            if (!(Test-Path -LiteralPath "dist/check/$file" -PathType Leaf)) { throw "Missing $file" }
+          }

@@ -1,0 +1,33 @@
+{
+  "name": "zcode-workbuddy",
+  "version": "1.0.5",
+  "description": "在输入框旁查看 WorkBuddy 剩余积分和到期提醒。点击后可以切换账号、管理签到和查看模型倍率。",
+  "extension": {
+    "engines": { "zcode": "^1.4.0" },
+    "main": "main.mjs",
+    "activationEvents": ["onAvailable"],
+    "contributes": {
+      "commands": [{ "id": "open", "title": "打开 WorkBuddy" }],
+      "views": [{ "id": "credits", "title": "WorkBuddy", "icon": "wallet", "scope": "app" }]
+    }
+  },
+  "slots": {
+    "composer.status": [
+      {
+        "id": "balance",
+        "title": "WorkBuddy 积分",
+        "target": { "command": "open" },
+        "icon": "wallet",
+        "order": -20
+      }
+    ],
+    "sidePane.launcher": [
+      {
+        "id": "launcher",
+        "title": "WorkBuddy",
+        "target": { "view": "credits" },
+        "icon": "wallet"
+      }
+    ]
+  }
+}
